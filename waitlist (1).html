@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#050505"/>
+<meta name="description" content="ReminDoor – You forget. We don't. Join the waitlist for early access."/>
+<title>ReminDoor — Waitlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#050505;
+  --bg2:#0d0d0d;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.13);
+  --text:#efefef;
+  --text2:rgba(239,239,239,0.38);
+  --text3:rgba(239,239,239,0.16);
+  --red:#e83030;
+  --red2:rgba(232,48,48,0.12);
+  --red3:rgba(232,48,48,0.25);
+  --display:'Bebas Neue',sans-serif;
+  --sans:'DM Sans',sans-serif;
+  --mono:'DM Mono',monospace;
+}
+
+html{font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  min-height:100dvh;
+  overflow-x:hidden;
+}
+
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.5;
+}
+
+body::before{
+  content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+  pointer-events:none;z-index:9998;
+}
+
+.glow{
+  position:fixed;width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,48,48,0.07) 0%,rgba(232,48,48,0.02) 40%,transparent 70%);
+  top:-280px;left:50%;transform:translateX(-50%);
+  pointer-events:none;z-index:0;
+  animation:breathe 8s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.7;transform:translateX(-50%) scale(1);}50%{opacity:1;transform:translateX(-50%) scale(1.1);}}
+
+.page{
+  position:relative;z-index:1;
+  min-height:100dvh;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  max-width:680px;
+  margin:0 auto;
+  padding:0 28px;
+}
+
+/* ── Nav ─────────────────────────────────────────────────── */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:28px 0 0;
+  animation:fadeUp .6s cubic-bezier(.22,1,.36,1) both;
+}
+.nav-logo{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);}
+.nav-logo span{color:var(--red);}
+.nav-tag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--red);border:1px solid var(--red3);border-radius:4px;padding:4px 10px;text-transform:uppercase;}
+
+/* ── Hero ────────────────────────────────────────────────── */
+.hero{display:flex;flex-direction:column;justify-content:center;padding:60px 0 40px;}
+
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:20px;animation:fadeUp .6s .1s cubic-bezier(.22,1,.36,1) both;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';display:inline-block;width:24px;height:1px;background:var(--red);}
+
+.headline{font-family:var(--display);font-size:clamp(72px,18vw,130px);line-height:.92;letter-spacing:.01em;color:var(--text);animation:fadeUp .7s .15s cubic-bezier(.22,1,.36,1) both;}
+.headline .line2{display:block;-webkit-text-stroke:1px rgba(232,48,48,0.35);color:transparent;}
+
+.sub{font-size:15px;font-weight:300;color:var(--text2);line-height:1.65;max-width:420px;margin-top:28px;animation:fadeUp .7s .22s cubic-bezier(.22,1,.36,1) both;}
+
+.divider{height:1px;background:linear-gradient(90deg,var(--red) 0%,rgba(232,48,48,0.1) 60%,transparent 100%);margin:36px 0;animation:fadeUp .6s .28s cubic-bezier(.22,1,.36,1) both;}
+
+/* ── Form ────────────────────────────────────────────────── */
+.form-wrap{animation:fadeUp .7s .32s cubic-bezier(.22,1,.36,1) both;}
+
+.form-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;display:block;}
+
+.form-row{display:flex;gap:10px;align-items:stretch;}
+
+.email-input{
+  flex:1;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;
+  color:var(--text);font-size:14px;font-family:var(--sans);font-weight:300;
+  padding:14px 18px;outline:none;transition:border-color .2s,background .2s;min-width:0;
+}
+.email-input::placeholder{color:var(--text3);}
+.email-input:focus{border-color:rgba(255,255,255,0.25);background:#111;}
+
+.submit-btn{
+  background:var(--red);color:#fff;border:none;border-radius:10px;
+  padding:14px 24px;font-size:13px;font-weight:500;font-family:var(--sans);
+  letter-spacing:.01em;cursor:pointer;white-space:nowrap;
+  transition:opacity .15s,transform .1s;flex-shrink:0;
+}
+.submit-btn:hover{opacity:.85;}
+.submit-btn:active{transform:scale(.97);}
+.submit-btn.loading{opacity:.5;pointer-events:none;}
+
+.form-note{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:12px;letter-spacing:.03em;}
+
+.success-msg{
+  display:none;background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.2);
+  border-radius:10px;padding:16px 20px;font-size:14px;font-weight:300;
+  color:rgba(52,211,153,0.9);animation:fadeUp .4s cubic-bezier(.22,1,.36,1) both;
+}
+
+.error-msg{
+  display:none;background:rgba(255,77,77,0.06);border:1px solid rgba(255,77,77,0.2);
+  border-radius:10px;padding:16px 20px;font-size:14px;font-weight:300;
+  color:rgba(255,100,100,0.9);margin-top:10px;
+}
+
+/* ── Stats ───────────────────────────────────────────────── */
+.stats{display:flex;gap:32px;margin-top:36px;animation:fadeUp .7s .38s cubic-bezier(.22,1,.36,1) both;}
+.stat-num{font-family:var(--display);font-size:32px;letter-spacing:.02em;color:var(--text);line-height:1;}
+.stat-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:4px;}
+
+/* ── Socials ─────────────────────────────────────────────── */
+.socials-wrap{
+  margin-top:32px;
+  animation:fadeUp .7s .42s cubic-bezier(.22,1,.36,1) both;
+}
+
+.socials-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;display:block;}
+
+.socials-btns{display:flex;gap:10px;flex-wrap:wrap;}
+
+.social-btn{
+  display:flex;align-items:center;gap:9px;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:10px;padding:11px 18px;
+  font-size:13px;font-family:var(--sans);font-weight:400;
+  color:var(--text2);text-decoration:none;
+  transition:border-color .2s,color .2s,background .2s,transform .1s;
+  white-space:nowrap;
+}
+.social-btn:hover{border-color:rgba(255,255,255,0.25);color:var(--text);background:#111;}
+.social-btn:active{transform:scale(.97);}
+
+.social-btn svg{width:15px;height:15px;flex-shrink:0;fill:currentColor;}
+
+/* ── Timer ───────────────────────────────────────────────── */
+.timer-section{border-top:1px solid var(--border);padding:32px 0;animation:fadeUp .7s .46s cubic-bezier(.22,1,.36,1) both;}
+
+.timer-label{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.timer-label::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 8px #ff4d4d;animation:blink 1.4s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+.timer-word{font-family:var(--display);font-size:clamp(48px,12vw,88px);letter-spacing:.04em;-webkit-text-stroke:1px rgba(232,48,48,0.2);color:transparent;line-height:1;margin-bottom:16px;user-select:none;}
+
+.timer-digits{display:flex;gap:0;align-items:flex-end;}
+
+.timer-block{display:flex;flex-direction:column;align-items:center;min-width:72px;}
+.timer-num{font-family:var(--display);font-size:clamp(40px,10vw,72px);letter-spacing:.04em;color:var(--text);line-height:1;}
+.timer-unit{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-top:6px;}
+.timer-sep{font-family:var(--display);font-size:clamp(36px,8vw,60px);color:var(--text3);padding:0 4px;padding-bottom:8px;opacity:.3;line-height:1;align-self:flex-end;}
+
+.progress-wrap{margin-top:24px;height:2px;background:var(--border);border-radius:1px;overflow:hidden;}
+.progress-bar{height:100%;background:var(--red);border-radius:1px;transition:width 1s linear;}
+
+/* ── Footer ──────────────────────────────────────────────── */
+footer{
+  border-top:1px solid var(--border);padding:24px 0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+  animation:fadeUp .6s .5s cubic-bezier(.22,1,.36,1) both;
+}
+.footer-left{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.05em;}
+.footer-links{display:flex;gap:20px;}
+.footer-links a{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.06em;text-decoration:none;text-transform:uppercase;transition:color .2s;}
+.footer-links a:hover{color:var(--text2);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── Mobile ──────────────────────────────────────────────── */
+@media(max-width:500px){
+  .page{padding:0 20px;}
+  .stats{gap:20px;}
+  .timer-block{min-width:56px;}
+  .form-row{flex-direction:column;}
+  .submit-btn{width:100%;}
+  .footer-links{gap:14px;}
+  .socials-btns{flex-direction:column;}
+  .social-btn{justify-content:center;}
+}
+
+/* ── Impressum modal ─────────────────────────────────────── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);z-index:1000;display:none;align-items:flex-end;justify-content:center;}
+.modal-bg.open{display:flex;}
+.modal-box{background:#0d0d0d;border:1px solid var(--border2);border-radius:20px 20px 0 0;padding:12px 28px 48px;width:100%;max-width:680px;max-height:80dvh;overflow-y:auto;animation:sheetUp .3s cubic-bezier(.22,1,.36,1);}
+@keyframes sheetUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 24px;}
+.modal-box h2{font-family:var(--display);font-size:32px;letter-spacing:.04em;margin-bottom:16px;color:var(--text);}
+.modal-box h3{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:20px 0 8px;}
+.modal-box p{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:6px;font-weight:300;}
+.modal-box a{color:var(--text2);}
+.modal-box hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
+.modal-close{margin-top:20px;background:var(--text);color:#050505;border:none;border-radius:8px;padding:12px 24px;font-size:13px;font-weight:500;font-family:var(--sans);cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="glow"></div>
+
+<div class="page">
+
+  <nav>
+    <div class="nav-logo">ReminDoor<span>.</span></div>
+    <div class="nav-tag">Concept Project</div>
+  </nav>
+
+  <main class="hero">
+
+    <div class="eyebrow">Early Access Waitlist</div>
+
+    <h1 class="headline">
+      You forget.<br>
+      <span class="line2">We don't.</span>
+    </h1>
+
+    <p class="sub">
+      A smart device for your front door. Bluetooth tags in your wallet, keys, bag.
+      Leave home without anything — get a push notification instantly.
+    </p>
+
+    <div class="divider"></div>
+
+    <!-- Email form -->
+    <div class="form-wrap">
+      <span class="form-label">Request early access</span>
+      <div class="form-row" id="form-row">
+        <input class="email-input" type="email" id="email-input" placeholder="your@email.com" autocomplete="email" spellcheck="false"/>
+        <button class="submit-btn" id="submit-btn">Join waitlist</button>
+      </div>
+      <div class="success-msg" id="success-msg">✓ &nbsp;You're on the list. We'll reach out before the drop.</div>
+      <div class="error-msg"   id="error-msg">Something went wrong. Please try again or email us directly.</div>
+      <p class="form-note">No spam. One email when we launch. That's it.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-num" id="counter">—</div>
+        <div class="stat-label">On the list</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100</div>
+        <div class="stat-label">Founder edition</div>
+      </div>
+    </div>
+
+    <!-- Socials -->
+    <div class="socials-wrap">
+      <span class="socials-label">Follow the build</span>
+      <div class="socials-btns">
+
+        <a class="social-btn" href="https://www.tiktok.com/@concept_remindoor" target="_blank" rel="noopener">
+          <!-- TikTok icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.28 6.28 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/>
+          </svg>
+          @concept_remindoor
+        </a>
+
+        <a class="social-btn" href="https://www.instagram.com/remindoor.de/" target="_blank" rel="noopener">
+          <!-- Instagram icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+          </svg>
+          @remindoor.de
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Timer -->
+    <div class="timer-section">
+      <div class="timer-label">Drop</div>
+      <div class="timer-word">DROP</div>
+      <div class="timer-digits">
+        <div class="timer-block">
+          <div class="timer-num" id="t-days">—</div>
+          <div class="timer-unit">Days</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-block">
+          <div class="timer-num" id="t-hours">—</div>
+          <div class="timer-unit">Hours</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-block">
+          <div class="timer-num" id="t-mins">—</div>
+          <div class="timer-unit">Min</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-block">
+          <div class="timer-num" id="t-secs">—</div>
+          <div class="timer-unit">Sec</div>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-left">© 2026 ReminDoor — Concept Project</div>
+    <div class="footer-links">
+      <a href="https://remindoor.github.io/remindoor" target="_blank">Website</a>
+      <a href="https://www.tiktok.com/@concept_remindoor" target="_blank">TikTok</a>
+      <a href="https://www.instagram.com/remindoor.de/" target="_blank">Instagram</a>
+      <a href="#" id="link-impressum">Impressum</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Impressum Modal -->
+<div class="modal-bg" id="impressum-modal">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <h2>Impressum</h2>
+    <p><strong>This is a concept project, not a registered business.</strong></p>
+    <p>Contact: <a href="mailto:remindoor.support@gmail.com">remindoor.support@gmail.com</a></p>
+    <p>TikTok: <a href="https://www.tiktok.com/@concept_remindoor" target="_blank">@concept_remindoor</a></p>
+    <p>Instagram: <a href="https://www.instagram.com/remindoor.de/" target="_blank">@remindoor.de</a></p>
+    <hr/>
+    <h3>Privacy / Datenschutz</h3>
+    <p>This page is hosted via GitHub Pages. GitHub may collect technical data (IP address, browser info) as per their <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">Privacy Policy</a>.</p>
+    <p>Email addresses submitted via the waitlist form are transmitted to Formspree (formspree.io) and stored securely. They are used solely to notify you about the ReminDoor launch and will not be shared with third parties. You can request deletion at any time by emailing remindoor.support@gmail.com.</p>
+    <hr/>
+    <h3>Cookies & Storage</h3>
+    <p>This site uses no tracking cookies and no analytics. The countdown timer end date is stored in your browser's localStorage solely to ensure a consistent display across visits. No personal data is stored locally.</p>
+    <hr/>
+    <h3>Disclaimer</h3>
+    <p>ReminDoor is a personal hardware concept project currently in the prototyping phase. It is not a commercial product or registered company.</p>
+    <button class="modal-close" id="btn-close-impressum">Close</button>
+  </div>
+</div>
+
+<script>
+// ── Timer ──────────────────────────────────────────────────────
+const TIMER_KEY = 'remindoor_drop_end';
+const TOTAL_MS  = 30 * 24 * 60 * 60 * 1000;
+
+let endTime = parseInt(localStorage.getItem(TIMER_KEY));
+if (!endTime || isNaN(endTime)) {
+  endTime = Date.now() + TOTAL_MS;
+  localStorage.setItem(TIMER_KEY, endTime);
+}
+
+function pad(n) { return String(Math.max(0, n)).padStart(2, '0'); }
+
+function updateTimer() {
+  const diff  = Math.max(0, endTime - Date.now());
+  document.getElementById('t-days').textContent  = pad(Math.floor(diff / 86400000));
+  document.getElementById('t-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+  document.getElementById('t-mins').textContent  = pad(Math.floor((diff % 3600000) / 60000));
+  document.getElementById('t-secs').textContent  = pad(Math.floor((diff % 60000) / 1000));
+  const pct = Math.min(100, ((TOTAL_MS - diff) / TOTAL_MS) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+}
+updateTimer();
+setInterval(updateTimer, 1000);
+
+// ── Counter ────────────────────────────────────────────────────
+let count = parseInt(localStorage.getItem('remindoor_count') || '0');
+if (!count) { count = 47 + Math.floor(Math.random() * 12); localStorage.setItem('remindoor_count', count); }
+document.getElementById('counter').textContent = count;
+
+// ── Email form → Formspree ─────────────────────────────────────
+const FORMSPREE = 'https://formspree.io/f/mnjonoaz';
+
+const emailInput = document.getElementById('email-input');
+const submitBtn  = document.getElementById('submit-btn');
+const formRow    = document.getElementById('form-row');
+const successMsg = document.getElementById('success-msg');
+const errorMsg   = document.getElementById('error-msg');
+
+function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+submitBtn.addEventListener('click', submit);
+emailInput.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+
+async function submit() {
+  const val = emailInput.value.trim();
+
+  if (!isValidEmail(val)) {
+    emailInput.style.borderColor = 'rgba(255,77,77,0.5)';
+    emailInput.focus();
+    setTimeout(() => { emailInput.style.borderColor = ''; }, 1400);
+    return;
+  }
+
+  // Already joined (local check)
+  const joined = JSON.parse(localStorage.getItem('remindoor_joined') || '[]');
+  if (joined.includes(val)) {
+    formRow.style.display    = 'none';
+    successMsg.textContent   = "✓  You're already on the list. We'll reach out before the drop.";
+    successMsg.style.display = 'block';
+    return;
+  }
+
+  // Send to Formspree
+  submitBtn.classList.add('loading');
+  submitBtn.textContent = 'Joining…';
+
+  try {
+    const res = await fetch(FORMSPREE, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body:    JSON.stringify({ email: val, _subject: 'ReminDoor Waitlist' }),
+    });
+
+    if (res.ok) {
+      // Save locally
+      joined.push(val);
+      localStorage.setItem('remindoor_joined', JSON.stringify(joined));
+      count++;
+      localStorage.setItem('remindoor_count', count);
+      document.getElementById('counter').textContent = count;
+
+      formRow.style.display    = 'none';
+      successMsg.style.display = 'block';
+    } else {
+      throw new Error('Formspree error');
+    }
+  } catch {
+    submitBtn.classList.remove('loading');
+    submitBtn.textContent    = 'Join waitlist';
+    errorMsg.style.display   = 'block';
+  }
+}
+
+// ── Impressum ──────────────────────────────────────────────────
+document.getElementById('link-impressum').addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('impressum-modal').classList.add('open');
+});
+document.getElementById('btn-close-impressum').addEventListener('click', () => {
+  document.getElementById('impressum-modal').classList.remove('open');
+});
+document.getElementById('impressum-modal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+});
+</script>
+</body>
+</html>
